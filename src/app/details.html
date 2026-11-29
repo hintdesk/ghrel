@@ -1,0 +1,78 @@
+<main class="dashboard">
+  <header class="dashboard-header">
+    <a class="brand brand-link" routerLink="/"><img class="brand-mark" ngSrc="favicon.svg" width="30" height="30" alt="" priority /> GHREL <span class="brand-divider"></span> RELEASE INSIGHTS</a>
+    <a routerLink="/" class="back-link">← Search another repo</a>
+  </header>
+  <section class="dashboard-content">
+    <p class="eyebrow"><span class="status-dot"></span> REPOSITORY OVERVIEW</p>
+    <div class="dashboard-title">
+      <div>
+        <p class="breadcrumb">{{ owner() }} <span>/</span> {{ repo() }}</p>
+        <h1>Release downloads<span>.</span></h1>
+        <p class="dashboard-description">A closer look at how your releases are reaching the world.</p>
+      </div>
+      @if (!loading() && !error()) {
+        <div class="summary-group">
+          <div class="summary"><span>TOTAL DOWNLOADS</span><strong>{{ totalDownloads() | number }}</strong><small>Across {{ rows().length }} releases</small></div>
+          <div class="summary">
+            <span>STARS</span>
+            @if (starsError()) {
+              <small class="stars-error" role="alert">{{ starsError() }}</small>
+            } @else if (stars() !== null) {
+              <strong>{{ stars() | number }}</strong><small>GitHub stars</small>
+            } @else {
+              <small role="status">Loading stars…</small>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (loading()) {
+      <p class="state-message" role="status">Loading releases…</p>
+    } @else if (error()) {
+      <p class="state-message form-error" role="alert">{{ error() }}</p>
+    } @else if (!rows().length) {
+      <p class="state-message">No releases found for this repository.</p>
+    } @else {
+      <z-card class="data-card chart-card">
+        <z-card-header>
+          <div class="section-kicker">01 / DOWNLOAD TRENDS</div>
+          <z-card-title zTitle="Downloads by release" />
+          <z-card-description zDescription="Total downloads across all files in each release" />
+        </z-card-header>
+        <z-card-content>
+          <z-chart zType="line" [zConfig]="chartConfig" [zData]="chartData()" [zSeries]="series"
+            zXAxisKey="release" [zYAxis]="true" class="release-chart">
+            <z-chart-tooltip zIndicator="line" />
+          </z-chart>
+        </z-card-content>
+      </z-card>
+      <section class="releases-section">
+        <div class="table-heading">
+          <div><p class="section-kicker">02 / RELEASE BREAKDOWN</p><h2>All releases</h2></div>
+          <span class="count-badge">{{ rows().length }} RELEASES</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">RELEASE</th><th scope="col">FILES + DOWNLOADS</th><th scope="col">TOTAL DOWNLOADS</th></tr></thead>
+            <tbody>
+              @for (release of rows(); track release.tag_name) {
+                <tr>
+                  <td><a class="release-link" [href]="release.html_url" target="_blank" rel="noopener noreferrer">{{ release.name || release.tag_name }} ↗</a><span class="release-tag">{{ release.tag_name }}</span></td>
+                  <td>
+                    @for (asset of release.assets; track asset.name) {
+                      <div class="asset"><a [href]="asset.browser_download_url" target="_blank" rel="noopener noreferrer">{{ asset.name }}</a><span>{{ asset.download_count | number }}</span></div>
+                    } @empty { <span class="empty-files">No files</span> }
+                  </td>
+                  <td class="total-cell">{{ release.total | number }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    }
+    <footer>GITHUB RELEASE DATA <span>·</span> SHOWING UP TO 100 RELEASES</footer>
+  </section>
+</main>

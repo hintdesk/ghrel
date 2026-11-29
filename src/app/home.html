@@ -1,0 +1,36 @@
+<main class="landing">
+  <div class="landing-inner">
+    <div class="brand"><img class="brand-mark" ngSrc="favicon.svg" width="30" height="30" alt="" priority /> GHREL <span class="brand-divider"></span> RELEASE INSIGHTS</div>
+    <div class="intro">
+      <p class="eyebrow"><span class="status-dot"></span> GITHUB RELEASE ANALYTICS</p>
+      <h1>Every release<br><span>tells a story.</span></h1>
+      <p class="intro-copy">See how far your work has traveled. Explore download counts for any public GitHub repository.</p>
+    </div>
+    <z-card class="search-card">
+      <z-card-content>
+        <form (submit)="$event.preventDefault(); show()" novalidate>
+          <div class="form-heading"><span>01</span> FIND A REPOSITORY</div>
+          <div class="field">
+            <label for="owner">GitHub username</label>
+            <input z-input id="owner" autocomplete="off" placeholder="e.g. angular" [value]="owner()"
+              (input)="ownerInput($event)" (blur)="loadRepositories()" />
+          </div>
+          <div class="field">
+            <label for="repo">Repository name</label>
+            <input z-input id="repo" list="repositories" autocomplete="off" placeholder="e.g. angular" [value]="repo()"
+              (input)="repoInput($event)" />
+            <datalist id="repositories">
+              @for (name of suggestions(); track name) {
+                <option [value]="name"></option>
+              }
+            </datalist>
+          </div>
+          @if (loading()) { <p class="form-message" role="status">Loading repositories…</p> }
+          @if (error()) { <p class="form-error" role="alert">{{ error() }}</p> }
+          <button z-button type="submit" class="show-button">Show releases <span aria-hidden="true">↗</span></button>
+        </form>
+      </z-card-content>
+    </z-card>
+    <p class="landing-footnote">PUBLIC REPOSITORIES ONLY <span>·</span> POWERED BY THE GITHUB API</p>
+  </div>
+</main>
