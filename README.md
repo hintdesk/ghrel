@@ -1,9 +1,19 @@
-# Ghrel
+# GHREL
 
-Explore download counts for the releases of a public GitHub repository. Enter an
-owner and select a repository to see a line chart and a breakdown of downloads
-per file, for up to the first 100 releases returned by GitHub, alongside the
-repository's GitHub star count.
+GHREL shows release asset download counts for public GitHub repositories.
+
+**Homepage:** [https://hintdesk.github.io/ghrel/](https://hintdesk.github.io/ghrel/)
+
+Enter a GitHub username or organization and choose a repository from the
+suggestions. The dashboard shows:
+
+- The repository's GitHub star count.
+- A line chart of downloads per release.
+- A breakdown of downloads for each release asset and a total per release.
+- The combined download count for the displayed releases.
+
+The chart, table, and combined total cover up to the first 100 releases returned
+by GitHub, not necessarily every release in the repository.
 
 ## Development
 
@@ -21,10 +31,3 @@ The app uses the GitHub REST API without authentication. Only public data is
 available, and GitHub's unauthenticated API rate limits apply. Owners with
 many repositories require multiple API requests.
 
-## GitHub Pages
-
-In the repository settings, set **Pages → Build and deployment → Source** to
-**GitHub Actions**. Push a tag in the exact format `vX.Y.Z` (for example,
-`v1.0.0`) to trigger the deployment workflow. The workflow sets the base path
-for project sites automatically and uses `/` for `*.github.io` repositories.
-Routes use URL fragments, so direct links and refreshes work on GitHub Pages.
