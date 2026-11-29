@@ -9,15 +9,15 @@
     <z-card class="search-card">
       <z-card-content>
         <form (submit)="$event.preventDefault(); show()" novalidate>
-          <div class="form-heading"><span>01</span> FIND A REPOSITORY</div>
+          <div class="form-heading">FIND A REPOSITORY</div>
           <div class="field">
             <label for="owner">GitHub username</label>
-            <input z-input id="owner" autocomplete="off" placeholder="e.g. angular" [value]="owner()"
+            <input z-input id="owner" class="h-12 px-4 text-base md:text-base" autocomplete="off" placeholder="e.g. angular" [value]="owner()"
               (input)="ownerInput($event)" (blur)="loadRepositories()" />
           </div>
           <div class="field">
             <label for="repo">Repository name</label>
-            <input z-input id="repo" list="repositories" autocomplete="off" placeholder="e.g. angular" [value]="repo()"
+            <input z-input id="repo" class="h-12 px-4 text-base md:text-base" list="repositories" autocomplete="off" placeholder="e.g. angular" [value]="repo()"
               (input)="repoInput($event)" />
             <datalist id="repositories">
               @for (name of suggestions(); track name) {
@@ -27,7 +27,7 @@
           </div>
           @if (loading()) { <p class="form-message" role="status">Loading repositories…</p> }
           @if (error()) { <p class="form-error" role="alert">{{ error() }}</p> }
-          <button z-button type="submit" class="show-button">Show releases <span aria-hidden="true">↗</span></button>
+          <button z-button type="submit" class="show-button h-12 w-full px-4 text-base">Show releases</button>
         </form>
       </z-card-content>
     </z-card>

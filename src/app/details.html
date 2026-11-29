@@ -37,8 +37,7 @@
     } @else {
       <z-card class="data-card chart-card">
         <z-card-header>
-          <div class="section-kicker">01 / DOWNLOAD TRENDS</div>
-          <z-card-title zTitle="Downloads by release" />
+          <div class="section-kicker">DOWNLOAD TRENDS</div>
           <z-card-description zDescription="Total downloads across all files in each release" />
         </z-card-header>
         <z-card-content>
@@ -50,7 +49,7 @@
       </z-card>
       <section class="releases-section">
         <div class="table-heading">
-          <div><p class="section-kicker">02 / RELEASE BREAKDOWN</p><h2>All releases</h2></div>
+          <div><p class="section-kicker">RELEASE BREAKDOWN</p><h2>All releases</h2></div>
           <span class="count-badge">{{ rows().length }} RELEASES</span>
         </div>
         <div class="table-wrap">
@@ -73,6 +72,6 @@
         </div>
       </section>
     }
-    <footer>GITHUB RELEASE DATA <span>·</span> SHOWING UP TO 100 RELEASES</footer>
+    <footer class="border-t-0 text-center">GITHUB RELEASE DATA <span>·</span> SHOWING UP TO 100 RELEASES</footer>
   </section>
 </main>
